@@ -11255,3 +11255,56 @@ main > .section-wrap:has(.pricing-grid.detail-pricing) {
     min-height: 225px !important;
   }
 }
+
+/* Compact portfolio gallery spacing. */
+.project-gallery {
+  padding-block: clamp(28px, 3vw, 40px);
+}
+
+.project-gallery > .eyebrow {
+  margin: 0 0 8px;
+}
+
+.project-gallery > h2 {
+  margin: 0 0 16px;
+}
+
+.project-gallery > .gallery-grid {
+  gap: 16px;
+}
+
+.project-gallery .work-set-card {
+  padding: 12px;
+}
+
+.project-gallery .work-set-preview {
+  gap: 8px;
+}
+
+.social-post-gallery > .social-gallery-section:first-of-type {
+  margin-top: 24px;
+}
+
+.social-gallery-section {
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.social-gallery-section + .social-gallery-section {
+  margin-top: 32px;
+}
+
+@media (max-width: 760px) {
+  .project-gallery {
+    padding-block: 24px;
+  }
+
+  .project-gallery > .gallery-grid {
+    gap: 12px;
+  }
+
+  .social-gallery-section,
+  .social-gallery-section + .social-gallery-section {
+    margin-top: 24px;
+  }
+}
