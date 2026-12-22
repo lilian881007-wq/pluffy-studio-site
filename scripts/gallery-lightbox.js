@@ -91,7 +91,7 @@
       const active = imageItems[0];
       collage.innerHTML = `
         <div class="single-lightbox-stage">
-          ${active ? `<img src="${active.src}" alt="作品預覽 1">` : ""}
+          ${active ? `<img src="${active.src}" alt="作品預覽 1"><a class="single-lightbox-original" href="${active.src}" target="_blank" rel="noopener" aria-label="在新分頁開啟原尺寸圖片">開啟原圖</a>` : ""}
         </div>
         <div class="single-lightbox-thumbs" aria-label="作品縮圖">
           ${imageItems.map((item, index) => `
@@ -187,7 +187,10 @@
       compositeSrc = trigger.dataset.lightboxComposite || "";
 
       isPortfolio = trigger.classList.contains("work-set-preview") || trigger.classList.contains("image-preview-button") || trigger.dataset.lightboxMode === "portfolio";
-      layout = trigger.dataset.lightboxLayout ? `layout-${trigger.dataset.lightboxLayout}` : "";
+      const requestedLayout = trigger.dataset.lightboxLayout || "";
+      layout = isPortfolio && requestedLayout !== "social-post"
+        ? "layout-single"
+        : (requestedLayout ? `layout-${requestedLayout}` : "");
       overlay.classList.toggle("is-portfolio", isPortfolio);
       overlay.classList.toggle("is-social-post", layout.includes("layout-social-post"));
 

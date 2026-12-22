@@ -152,7 +152,9 @@
   const renderVideos = (videos) => {
     const root = document.querySelector("[data-cms-videos]");
     if (!root || !Array.isArray(videos) || videos.length === 0) return;
-    root.innerHTML = videos
+    const publishedVideos = videos.filter((video) => String(video.videoUrl || "").trim());
+    if (!publishedVideos.length) return;
+    root.innerHTML = publishedVideos
       .map((video, index) => {
         const image = video.coverImage
           ? ` style="background-image: linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), url('${escapeHtml(video.coverImage)}')"`

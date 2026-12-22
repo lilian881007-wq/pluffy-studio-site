@@ -11308,3 +11308,60 @@ main > .section-wrap:has(.pricing-grid.detail-pricing) {
     margin-top: 24px;
   }
 }
+
+/* Original artwork access in the shared viewer. */
+.single-lightbox-stage {
+  position: relative;
+}
+
+.single-lightbox-original {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--caramel);
+  background: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.single-lightbox-original:hover,
+.single-lightbox-original:focus-visible {
+  background: var(--cream);
+}
+
+/* Keep the shared large-image viewer within narrow screens. */
+.lightbox-overlay.is-portfolio:has(.portfolio-gallery.layout-single) {
+  padding: 12px;
+}
+
+.lightbox-overlay.is-portfolio:has(.portfolio-gallery.layout-single) .lightbox-panel {
+  width: min(1600px, calc(100vw - 24px));
+  max-width: 100%;
+  min-width: 0;
+}
+
+.lightbox-overlay.is-portfolio .portfolio-gallery.layout-single,
+.lightbox-overlay.is-portfolio .single-lightbox-stage {
+  min-width: 0;
+}
+
+.render-gallery .image-preview-button {
+  position: relative;
+}
+
+.render-gallery .image-preview-button::after {
+  content: '看更多';
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: #fffdf9;
+  background: var(--caramel);
+  font: 700 0.875rem / 1.5 var(--font-main);
+  pointer-events: none;
+}
